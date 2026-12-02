@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import PerfumCard from './components/PerfumCard'
 import apiConfig from './data/data.json'
-import './App.css'
+import './App.css';
+import Header from './components/Header.jsx';
 
 const {
   apiKey: RAPIDAPI_KEY = '',
@@ -59,117 +60,33 @@ function normalizarPerfume(item, index) {
 }
 
 function App() {
-  const [perfumes, setPerfumes] = useState([])
-  const [query, setQuery] = useState('oud')
-  const [lede, setLede] = useState('')
-  const [cargando, setCargando] = useState(false)
-  const [error, setError] = useState(null)
-
-  async function buscarPerfumes(termino) {
-    const texto = termino.trim()
-    if (!texto) return
-
-    if (!RAPIDAPI_KEY || !RAPIDAPI_HOST || !API_BASE) {
-      setError('Configura apiKey, host y baseUrl en src/data/data.json.')
-      setPerfumes([])
-      return
-    }
-
-    try {
-      setCargando(true)
-      setError(null)
-
-      const normalizedSearchPath = SEARCH_PATH.startsWith('/')
-        ? SEARCH_PATH
-        : `/${SEARCH_PATH}`
-
-      const url = `${API_BASE}${normalizedSearchPath}`
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: getRapidApiHeaders(),
-        body: JSON.stringify({
-          q: texto,
-          filter: 'status = published',
-          sort: ['popularityScore:desc'],
-          limit: SEARCH_LIMIT,
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error(`Error HTTP ${response.status} en ${url}`)
-      }
-
-      const json = await response.json()
-      const listaBruta = Array.isArray(json)
-        ? json
-        : json.hits || json.results || json.data || []
-
-      const total = json.estimatedTotalHits ?? listaBruta.length
-      setLede(
-        listaBruta.length > 0
-          ? `Mostrando ${listaBruta.length} de ${total} resultados`
-          : ''
-      )
-      setPerfumes(listaBruta.map(normalizarPerfume))
-    } catch (err) {
-      setError(`No se pudieron cargar los perfumes: ${err.message}`)
-      setPerfumes([])
-    } finally {
-      setCargando(false)
-    }
-  }
-
-  useEffect(() => {
-    buscarPerfumes(query)
-  }, [])
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    buscarPerfumes(query)
-  }
-
   return (
-    <main className="app-container">
-      <header className="app-header">
-        <h1>Nota Oculta</h1>
-        <p>Buscador de pirámides olfativas con Fragrance API (RapidAPI)</p>
-      </header>
+    <main className="muestra">
+      <Header />
+      <p className="etiqueta">Perfumes que conectan contigo</p>
 
-      <form className="search-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Busca un perfume (ej. Layton, Aventus, vainilla, oud...)"
-        />
-        <button type="submit" disabled={cargando}>
-          {cargando ? 'Buscando...' : 'Buscar'}
+      <h1 className="titulo-portada">
+        Descubre
+        <br />
+        tu esencia.
+      </h1>
+
+      <p className="texto-intro">
+        Tu ánimo, la estación, ese plan especial.
+        Descubre una fragancia para lo que quieres vivir.
+      </p>
+
+      <div className="muestra__botones">
+        <button type="button" className="boton boton--claro">
+          Encontrar mi fragancia
         </button>
-      </form>
 
-      {lede && !cargando && !error && (
-        <p className="status-msg">{lede}</p>
-      )}
-
-      {cargando && <p className="status-msg">Cargando fragancias...</p>}
-      {error && <div className="error-banner">{error}</div>}
-
-      {!cargando && !error && (
-        <section className="results-grid">
-          {perfumes.length > 0 ? (
-            perfumes.map((perfume, index) => (
-              <PerfumCard
-                key={perfume.id ?? index}
-                perfume={perfume}
-              />
-            ))
-          ) : (
-            <p className="status-msg">No se encontraron perfumes.</p>
-          )}
-        </section>
-      )}
+        <button type="button" className="boton boton--contorno-claro">
+          Explorar perfumes
+        </button>
+      </div>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
