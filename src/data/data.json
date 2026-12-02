@@ -1,0 +1,10 @@
+{
+  "api": {
+    "name": "rapidapi-fragrance-api",
+    "apiKey": "564f05608dmsh2af357b5a6b4370p19aeb3jsn4ba8b9123436",
+    "host": "fragrance-api.p.rapidapi.com",
+    "baseUrl": "https://fragrance-api.p.rapidapi.com",
+    "searchPath": "/indexes/fragrances_en/search",
+    "limit": 20
+  }
+}
