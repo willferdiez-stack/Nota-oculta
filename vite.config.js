@@ -1,9 +1,16 @@
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
   devtools: false,
-
-  plugins: [react()],
+  return {
+    plugins: [react()],
+    define: {
+      __RAPIDAPI_HOST__: JSON.stringify(
+        env.VITE_RAPIDAPI_HOST || 'fragrance-api.p.rapidapi.com'
+      ),
+    },
+  }
 })
