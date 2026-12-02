@@ -140,10 +140,10 @@ img {
 
 /* Claim manuscrito de la portada */
 .titulo-portada {
-  font-family: var(--fuente-portada);
-  font-size: clamp(64px, 9vw, 120px);
+  font-family: var(--fuente-principal);
+  font-size: clamp(56px, 7vw, 106px);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 /* Botón blanco para fondos oscuros */

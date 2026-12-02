@@ -1,18 +1,17 @@
 import './App.css';
-import logo from './assets/images/solar/imagotipo-fondo-oscuro.svg';
+import Header from './components/Header.jsx';
 
 function App() {
   return (
     <main className="muestra">
-      <img
-        src={logo}
-        alt="Nota Oculta"
-        width={306}
-        height={64}
-      />
+      <Header />
       <p className="etiqueta">Perfumes que conectan contigo</p>
 
-      <h1 className="titulo-portada">Descubre tu esencia</h1>
+      <h1 className="titulo-portada">
+        Descubre
+        <br />
+        tu esencia.
+      </h1>
 
       <p className="texto-intro">
         Tu ánimo, la estación, ese plan especial.
