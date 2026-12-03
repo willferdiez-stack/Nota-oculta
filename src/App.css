@@ -67,10 +67,9 @@
   text-decoration: none;
 
   color: var(--color-superficie);
-  font-size: 16px;
+  font-size: 25px;
   letter-spacing: 2px;
   text-align: center;
-  text-transform: uppercase;
 
   background-color: rgba(18, 8, 12, 0.8);
   padding: 8px 16px;
