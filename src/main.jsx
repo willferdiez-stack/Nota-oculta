@@ -8,6 +8,8 @@ import FavoriteProvider from './context/FavoriteProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <FavoriteProvider>
+      <RouterProvider router={router} />
+    </FavoriteProvider>
   </StrictMode>,
 )
