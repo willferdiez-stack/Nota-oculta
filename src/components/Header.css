@@ -1,0 +1,118 @@
+.header {
+    position: fixed;
+    min-height: 112px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 2000px;
+    z-index: 10;
+    background-color: #1a1115;
+    top: 0;
+    width: 100%;
+    padding: 24px clamp(24px, 4.5vw, 64px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.header__nav a {
+    color: var(--color-superficie);
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.header__nav a:hover {
+    color: #ffd18a;
+}
+
+.header__coleccion:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.header__coleccion {
+    border: 1px solid var(--color-superficie);
+    border-radius: var(--radio-boton);
+    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+/* Muestra qué enlace tiene el foco al navegar con Tab. */
+.header a:focus-visible {
+    outline: 2px solid var(--color-superficie);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Oculta el botón en escritorio; el bloque móvil lo vuelve a mostrar. */
+.header__menu-boton {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .header {
+        position: sticky;
+        left: auto;
+        transform: none;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        padding: 0;
+        min-height: 72px;
+    }
+
+    .header>a {
+        max-width: 50%;
+    }
+
+    .header>a img {
+        width: 100%;
+        height: auto;
+    }
+
+    .header__menu-boton {
+        display: block;
+        margin-left: auto;
+        padding: 8px 14px;
+        border: none;
+        background-color: transparent;
+        color: #ffffff;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    /* Accesibilidad: muestra el foco al navegar con Tab. */
+    .header__menu-boton:focus-visible {
+        outline: 2px solid #ffd18a;
+        outline-offset: 4px;
+    }
+
+    .header__nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .header__nav--abierto {
+        display: flex;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .header__nav a {
+        width: 100%;
+        padding: 12px;
+        font-size: 20px;
+    }
+}
