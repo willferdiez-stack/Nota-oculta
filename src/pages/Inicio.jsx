@@ -1,6 +1,40 @@
 import Destacados from '../components/Destacados.jsx';
+import { useEffect, useState } from 'react';
+import { fetchPerfumes } from '../services/apiService.js';
 
-function Inicio() {
+
+function Inicio({ onDiscoverPerfume }) {
+  // useState guarda los perfumes, la carga y los errores.
+  const [perfumes, setPerfumes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // useEffect inicia la consulta cuando se monta la página.
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function getPerfumesFromApi() {
+      const result = await fetchPerfumes(controller.signal);
+
+      // Si se canceló la petición, no actualizamos el estado.
+      if (controller.signal.aborted) return;
+
+      if (result.error) {
+        setError(result.error.message);
+      } else {
+        setPerfumes(result.data);
+        setError(null);
+      }
+
+      setLoading(false);
+    }
+
+    getPerfumesFromApi();
+
+    // Cancela la petición cuando se desmonta la página.
+    return () => controller.abort();
+  }, []);
+
   return (
     <>
       <main className="muestra">
@@ -26,13 +60,20 @@ function Inicio() {
         </div>
 
         <a className="muestra__desliza" href="#destacados">
-          Desliza para explorar ↓
+          Perfumes Destacados ↓
         </a>
       </main>
 
-      <Destacados />
+      <Destacados
+        perfumes={perfumes}
+        loading={loading}
+        error={error}
+        onDiscoverPerfume={onDiscoverPerfume}
+      />
+      
     </>
   );
 }
+
 
 export default Inicio;

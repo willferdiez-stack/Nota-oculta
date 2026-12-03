@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { FavoriteContext } from '../context/FavoriteContext.js';
 import './Header.css';
 import logo from '../assets/images/solar/imagotipo-fondo-oscuro.svg';
 import corazonVacio from '../assets/icons/corazon-vacio.svg';
 import corazonRelleno from '../assets/icons/corazon-relleno.svg';
 
-function Header({ cantidadFavoritos = 0 }) {
+function Header() {
+    const { favorites } = useContext(FavoriteContext);
+    const cantidadFavoritos = favorites.length;
     // useState guarda si el menú móvil está abierto o cerrado.
     const [menuAbierto, setMenuAbierto] = useState(false);
     return (
