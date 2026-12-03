@@ -1,6 +1,11 @@
+/*.muestra: selecciona el elemento que tiene la clase muestra en App.jsx*/
 .muestra {
   position: relative;
-  min-height: 80vh;
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+  margin-top: 120px;
+  min-height: calc(100vh - 112px);
   padding: 80px clamp(24px, 4.5vw, 64px);
 
   display: flex;
@@ -25,11 +30,14 @@
 }
 
 .muestra .titulo-portada {
-  max-width: 700px;
+  max-width: 850px;
+  font-size: clamp(56px, 8vw, 130px);
 }
 
 .muestra .texto-intro {
-  max-width: 520px;
+  max-width: 700px;
+  font-size: 28px;
+  line-height: 1.5;
 }
 
 .muestra__botones {
@@ -39,45 +47,60 @@
   margin-top: 12px;
 }
 
-.header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px clamp(24px, 4.5vw, 64px);
-}
-
-.header__nav {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.header__nav a {
+.boton--texto-claro {
+  background-color: transparent;
   color: var(--color-superficie);
-  font-size: 14px;
-  text-decoration: none;
 }
 
-.header__nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Antetítulo de la portada */
+.muestra .etiqueta {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Indicación en la parte inferior de la portada */
+.muestra__desliza {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-decoration: none;
+
+  color: var(--color-superficie);
+  font-size: 25px;
+  letter-spacing: 2px;
+  text-align: center;
+
+  background-color: rgba(18, 8, 12, 0.8);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+.muestra__desliza:hover {
+  color: #ffd18a;
 }
 
 @media (max-width: 700px) {
-  .header {
+  .muestra__desliza {
     position: static;
-    flex-wrap: wrap;
-    padding: 0;
+    align-self: center;
+    transform: none;
+    margin-top: 24px;
   }
+}
 
-  .header__nav {
-    flex-wrap: wrap;
-    gap: 16px;
+@media (max-width: 700px) {
+  .muestra .boton--texto-claro {
+    background-color: #1a1115;
+    color: #ffffff;
+    border-radius: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .muestra {
+    padding-left: 32px;
+    padding-right: 32px;
+    margin-top: 0;
   }
 }

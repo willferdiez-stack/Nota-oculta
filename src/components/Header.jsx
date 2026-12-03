@@ -1,16 +1,48 @@
+import { useContext, useState } from 'react';
+import { FavoriteContext } from '../context/FavoriteContext.js';
+import './Header.css';
 import logo from '../assets/images/solar/imagotipo-fondo-oscuro.svg';
+import corazonVacio from '../assets/icons/corazon-vacio.svg';
+import corazonRelleno from '../assets/icons/corazon-relleno.svg';
 
 function Header() {
+    const { favorites } = useContext(FavoriteContext);
+    const cantidadFavoritos = favorites.length;
+    // useState guarda si el menú móvil está abierto o cerrado.
+    const [menuAbierto, setMenuAbierto] = useState(false);
     return (
         <header className="header">
             <a href="/" aria-label="Nota Oculta, ir al inicio">
-                <img src={logo} alt="Nota Oculta" width="230" />
+                <img src={logo} alt="Nota Oculta" width="320" />
             </a>
 
-            <nav className="header__nav" aria-label="Navegación principal">
-                <a href="#descubrir">Descubrir</a>
+            <button
+                type="button"
+                className="header__menu-boton"
+                onClick={() => setMenuAbierto(!menuAbierto)}
+                aria-expanded={menuAbierto}
+                aria-controls="menu-principal"
+                aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            >
+                <span aria-hidden="true">{menuAbierto ? '×' : '☰'}</span>
+            </button>
+
+            <nav
+                id="menu-principal"
+                className={`header__nav ${menuAbierto ? 'header__nav--abierto' : ''}`}
+                aria-label="Navegación principal"
+            >
                 <a href="#explorar">Explorar perfumes</a>
-                <a href="#coleccion">Mi colección</a>
+
+                <a className="header__coleccion" href="#coleccion">
+                    <img
+                        src={cantidadFavoritos > 0 ? corazonRelleno : corazonVacio}
+                        alt=""
+                        width="28"
+                        height="28"
+                    />
+                    Mi colección
+                </a>
             </nav>
         </header>
     );
