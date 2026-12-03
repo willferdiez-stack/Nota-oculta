@@ -3,6 +3,8 @@ import PerfumCard from './components/PerfumCard'
 import apiConfig from './data/data.json'
 import './App.css';
 import Header from './components/Header.jsx';
+import PerfumDetail from './pages/PerfumDetail'
+import './pages/PerfumDetail.css'
 
 const {
   apiKey: RAPIDAPI_KEY = '',
