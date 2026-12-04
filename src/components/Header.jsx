@@ -35,7 +35,7 @@ function Header() {
             >
                 <Link to="/explorar">Explorar perfumes</Link>
 
-                <a className="header__coleccion" href="#coleccion">
+                <Link className="header__coleccion" to="/coleccion">
                     <img
                         src={cantidadFavoritos > 0 ? corazonRelleno : corazonVacio}
                         alt=""
@@ -43,7 +43,7 @@ function Header() {
                         height="28"
                     />
                     Mi colección
-                </a>
+                </Link>
             </nav>
         </header>
     );

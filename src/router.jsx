@@ -3,6 +3,7 @@ import App from "./App.jsx";
 import Inicio from "./pages/Inicio.jsx";
 import MostrarPerfume from "./pages/PerfumDetailPage.jsx";
 import Explorar from "./pages/Explorar.jsx";
+import Coleccion from "./pages/Coleccion.jsx";
 
 const router = createBrowserRouter([
     {
@@ -23,7 +24,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/coleccion",
-                element: <h1>Mi colección de perfumes</h1>
+                element: <Coleccion />
             }
         ]
     }
