@@ -41,22 +41,31 @@
 .perfume-image {
     flex: 1;
     min-width: 0;
-    min-height: 350px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background-color: #211318;
-    border: 1px solid #49333c;
-    padding: 30px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
 }
 
 .perfume-image img {
+    display: block;
     width: 100%;
-    max-width: 400px;
-    height: auto;
+    max-width: 450px;
+    height: 450px;
+    box-sizing: border-box;
+
     object-fit: contain;
+    background-color: #ffffff;
+    padding: 30px;
+
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
 }
 
 
@@ -207,8 +216,9 @@
         gap: 30px;
     }
 
-    .perfume-image {
-        min-height: 250px;
+    .perfume-image img {
+        height: 320px;
+        padding: 20px;
     }
 
     .perfume-notes {

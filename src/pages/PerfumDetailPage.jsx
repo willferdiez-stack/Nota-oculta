@@ -1,22 +1,26 @@
-import { useLocation, useParams } from "react-router";
-import perfumes from "../data/perfumesPrueba.js";
+import { useLocation, useParams, Link } from "react-router";
 import PerfumDetail from "./PerfumDetail.jsx";
 
 export default function MostrarPerfume() {
-    const { id } = useParams();
+
+    const parametros = useParams();
+    const id = parametros.id;
+
     const location = useLocation();
-    const perfumeDesdeTarjeta = location.state?.perfume;
+    const perfumeEncontrado = location.state?.perfume;
 
-    const perfumeEncontrado = perfumeDesdeTarjeta
-        && String(perfumeDesdeTarjeta.id) === id
-        ? perfumeDesdeTarjeta
-        : perfumes.find((perfume) => String(perfume.id) === id);
-
-    if (perfumeEncontrado === undefined) {
-        return <h1>Perfume no encontrado</h1>
+    if (!perfumeEncontrado || String(perfumeEncontrado.id) !== id) {
+        return (
+            <main className="perfume-detail">
+                <h1>Perfume no encontrado</h1>
+                <Link to="/explorar" className="back-link">
+                    ← Volver al catálogo
+                </Link>
+            </main>
+        );
     }
 
     return (
         <PerfumDetail perfume={perfumeEncontrado} />
-    )
+    );
 }
