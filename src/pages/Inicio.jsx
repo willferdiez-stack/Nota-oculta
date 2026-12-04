@@ -1,5 +1,6 @@
 import Destacados from '../components/Destacados.jsx';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { fetchPerfumes } from '../services/apiService.js';
 
 
@@ -53,10 +54,10 @@ function Inicio({ onDiscoverPerfume }) {
         </p>
 
         <div className="muestra__botones">
-          <button type="button" className="boton boton--claro">
+          <Link to="/explorar" className="boton boton--claro">
             Explorar perfumes
             <span aria-hidden="true">→</span>
-          </button>
+          </Link>
         </div>
 
         <a className="muestra__desliza" href="#destacados">

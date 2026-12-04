@@ -10,6 +10,8 @@ const {
 
 const API_BASE = RAW_BASE_URL.replace(/\/$/, '')
 
+export const PERFUMES_POR_PAGINA = SEARCH_LIMIT
+
 function getRapidApiHeaders() {
     return {
         'Content-Type': 'application/json',
@@ -59,7 +61,8 @@ function normalizarPerfume(item, index) {
 export async function fetchPerfumes(
     signal,
     texto = '',
-    limite = SEARCH_LIMIT
+    limite = SEARCH_LIMIT,
+    offset = 0
 ) {
     try {
         // Evita que la pantalla se quede cargando si la API no responde.
@@ -77,6 +80,7 @@ export async function fetchPerfumes(
                 filter: 'status = published',
                 sort: ['popularityScore:desc'],
                 limit: limite,
+                offset,
             }),
         });
 
@@ -96,7 +100,7 @@ export async function fetchPerfumes(
         }
 
         return {
-            data: lista.map(normalizarPerfume),
+            data: lista.map((item, index) => normalizarPerfume(item, offset + index)),
         };
     } catch (error) {
         return {
@@ -108,4 +112,45 @@ export async function fetchPerfumes(
             },
         };
     }
+}
+
+export async function fetchAllPerfumes(signal, texto = '') {
+    const perfumes = [];
+    const ids = new Set();
+    let offset = 0;
+
+    while (true) {
+        const result = await fetchPerfumes(
+            signal,
+            texto,
+            PERFUMES_POR_PAGINA,
+            offset
+        );
+
+        if (result.error) return result;
+        if (result.data.length === 0) break;
+
+        const nuevosPerfumes = result.data.filter((perfume) => {
+            const id = String(perfume.id);
+            if (ids.has(id)) return false;
+            ids.add(id);
+            return true;
+        });
+
+        if (offset > 0 && nuevosPerfumes.length === 0) {
+            return {
+                error: {
+                    name: 'PaginationError',
+                    message: 'La API no avanzó al solicitar la siguiente página del catálogo.',
+                },
+            };
+        }
+
+        perfumes.push(...nuevosPerfumes);
+
+        if (result.data.length < PERFUMES_POR_PAGINA) break;
+        offset += result.data.length;
+    }
+
+    return { data: perfumes };
 }

@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react';
+import { Link } from 'react-router';
 import { FavoriteContext } from '../context/FavoriteContext.js';
 import './Header.css';
 import logo from '../assets/images/solar/imagotipo-fondo-oscuro.svg';
@@ -32,7 +33,7 @@ function Header() {
                 className={`header__nav ${menuAbierto ? 'header__nav--abierto' : ''}`}
                 aria-label="Navegación principal"
             >
-                <a href="#explorar">Explorar perfumes</a>
+                <Link to="/explorar">Explorar perfumes</Link>
 
                 <a className="header__coleccion" href="#coleccion">
                     <img

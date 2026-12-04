@@ -2,6 +2,7 @@ import { createBrowserRouter, Link } from "react-router";
 import App from "./App.jsx";
 import Inicio from "./pages/Inicio.jsx";
 import MostrarPerfume from "./pages/PerfumDetailPage.jsx";
+import Explorar from "./pages/Explorar.jsx";
 
 const router = createBrowserRouter([
     {
@@ -13,13 +14,8 @@ const router = createBrowserRouter([
                 element: <Inicio />
             },
             {
-                path: "/perfumes",
-                element: (
-                    <>
-                        <h1>Catálogo en construcción</h1>
-                        <Link to="/perfumes/1">Ver más</Link>
-                    </>
-                )
+                path: "/explorar",
+                element: <Explorar />
             },
             {
                 path: "/perfumes/:id",
