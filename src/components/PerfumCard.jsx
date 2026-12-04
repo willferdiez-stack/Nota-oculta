@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router';
 import { FavoriteContext } from '../context/FavoriteContext.js';
 import corazonVacio from '../assets/icons/corazon-vacio.svg';
 import corazonRelleno from '../assets/icons/corazon-relleno.svg';
@@ -54,16 +55,23 @@ export default function PerfumCard({ perfume, onDiscover }) {
                 </ul>
                 {perfume.family && <p className="perfume-card__familia">{perfume.family}</p>}
 
-                {/* El compañero puede conectar la ficha pasando onDiscover(perfume). */}
-                <button
-                    type="button"
-                    className="perfume-card__detalle"
-                    disabled={!onDiscover}
-                    onClick={() => onDiscover?.(perfume)}
-                    title={onDiscover ? undefined : 'Ficha disponible próximamente'}
-                >
-                    Descubrir perfume
-                </button>
+                {onDiscover ? (
+                    <button
+                        type="button"
+                        className="perfume-card__detalle"
+                        onClick={() => onDiscover(perfume)}
+                    >
+                        Descubrir perfume
+                    </button>
+                ) : (
+                    <Link
+                        className="perfume-card__detalle"
+                        to={`/perfumes/${encodeURIComponent(String(perfume.id))}`}
+                        state={{ perfume }}
+                    >
+                        Descubrir perfume
+                    </Link>
+                )}
             </div>
         </article>
     );
