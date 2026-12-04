@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { fetchAllPerfumes, PERFUMES_POR_PAGINA } from '../services/apiService.js';
+import { fetchCatalogoPerfumes, PERFUMES_POR_PAGINA } from '../services/apiService.js';
 
 export default function useExplorarCatalogo() {
     const [perfumes, setPerfumes] = useState([]);
@@ -10,12 +10,12 @@ export default function useExplorarCatalogo() {
     const [paginaActual, setPaginaActual] = useState(1);
 
     useEffect(() => {
-        const controller = new AbortController();
+        let mounted = true;
 
         async function cargarPerfumes() {
-            const result = await fetchAllPerfumes(controller.signal);
+            const result = await fetchCatalogoPerfumes();
 
-            if (controller.signal.aborted) return;
+            if (!mounted) return;
 
             if (result.error) {
                 setError(result.error.message);
@@ -28,7 +28,9 @@ export default function useExplorarCatalogo() {
 
         cargarPerfumes();
 
-        return () => controller.abort();
+        return () => {
+            mounted = false;
+        };
     }, []);
 
     const familias = useMemo(

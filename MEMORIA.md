@@ -50,7 +50,7 @@ La vista donde se mostrará la colección completa está pendiente; actualmente 
 
 ### 5.1. Uso de una API
 
-El proyecto consulta **Fragrance API**, disponible a través de RapidAPI. La función `fetchPerfumes`, ubicada en `src/services/apiService.js`, realiza una petición `POST` con `fetch`. El catálogo expuesto por el índice se recupera mediante solicitudes sucesivas de 20 resultados usando `offset`; la página de explorar muestra esos resultados en páginas de 20 y permite filtrar por texto y familia. La sección de destacados presenta como máximo cuatro perfumes.
+El proyecto consulta **Fragrance API**, disponible a través de RapidAPI. La función `fetchCatalogoPerfumes`, ubicada en `src/services/apiService.js`, realiza una petición `POST` para cargar hasta 1.000 resultados y conserva la respuesta en memoria durante la sesión. Inicio y Explorar reutilizan esos datos; Explorar los muestra en páginas locales de 20 y la sección de destacados presenta como máximo cuatro perfumes.
 
 El servicio adapta los datos obtenidos para que las tarjetas trabajen con un formato común. También comprueba la respuesta y devuelve un error cuando la petición falla. La petición tiene un límite de espera de 15 segundos y se puede cancelar al abandonar el componente.
 

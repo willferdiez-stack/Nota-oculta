@@ -1,7 +1,7 @@
 import Destacados from '../components/Destacados.jsx';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { fetchPerfumes } from '../services/apiService.js';
+import { fetchCatalogoPerfumes } from '../services/apiService.js';
 
 
 function Inicio({ onDiscoverPerfume }) {
@@ -12,13 +12,12 @@ function Inicio({ onDiscoverPerfume }) {
 
   // useEffect inicia la consulta cuando se monta la página.
   useEffect(() => {
-    const controller = new AbortController();
+    let mounted = true;
 
     async function getPerfumesFromApi() {
-      const result = await fetchPerfumes(controller.signal);
+      const result = await fetchCatalogoPerfumes();
 
-      // Si se canceló la petición, no actualizamos el estado.
-      if (controller.signal.aborted) return;
+      if (!mounted) return;
 
       if (result.error) {
         setError(result.error.message);
@@ -32,8 +31,9 @@ function Inicio({ onDiscoverPerfume }) {
 
     getPerfumesFromApi();
 
-    // Cancela la petición cuando se desmonta la página.
-    return () => controller.abort();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (
