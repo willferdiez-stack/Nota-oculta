@@ -32,35 +32,9 @@
     font-size: 18px;
 }
 
-/* Mismos ajustes de PerfumCard que en Explorar, para fondo claro */
-.coleccion .perfume-card {
-    color: var(--color-texto);
-}
-
 .coleccion .perfume-card__imagen {
     border: 1px solid var(--color-borde);
-    background-color: var(--color-superficie);
 }
-
-.coleccion .perfume-card__marca,
-.coleccion .perfume-card__familia {
-    color: var(--color-texto-secundario);
-}
-
-.coleccion .perfume-card__detalle {
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    color: var(--color-texto-secundario);
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.coleccion .perfume-card__favorito img {
-    width: 32px;
-    height: 32px;
-}
-
 @media (max-width: 1000px) {
     .coleccion__lista {
         grid-template-columns: repeat(3, minmax(0, 1fr));
