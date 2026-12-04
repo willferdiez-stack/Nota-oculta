@@ -18,7 +18,7 @@ export default function PerfumDetail({ perfume }) {
 
     return (
         <main className="perfume-detail">
-            <Link to="/perfumes" className="back-link">
+            <Link to="/explorar" className="back-link">
                 ← Volver al catálogo
             </Link>
 
