@@ -14,6 +14,17 @@
     background-color: var(--color-superficie);
 }
 
+.perfume-card__imagen-enlace {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.perfume-card__imagen-enlace:focus-visible {
+    outline: 2px solid var(--color-marca);
+    outline-offset: -2px;
+}
+
 .perfume-card__foto {
     width: 100%;
     height: 100%;
@@ -30,6 +41,7 @@
 
 .perfume-card__favorito {
     position: absolute;
+    z-index: 1;
     top: 16px;
     right: 16px;
     padding: 0;
@@ -97,14 +109,14 @@
     align-items: center;
     justify-content: center;
     max-width: 100%;
-    padding: 12px 20px;
-    min-height: 44px;
-    border: 1px solid var(--color-borde);
+    padding: 8px 16px;
+    min-height: 40px;
+    border: 1px solid var(--color-acento);
     border-radius: var(--radio-boton);
-    background: transparent;
-    color: var(--color-texto);
-    font-size: 16px;
-    font-weight: 600;
+    background: var(--color-superficie);
+    color: var(--color-marca);
+    font-size: 14px;
+    font-weight: 400;
     text-align: center;
     text-decoration: none;
     cursor: pointer;

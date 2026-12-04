@@ -15,6 +15,7 @@ function extraerNombresNotas(lista) {
 export default function PerfumCard({ perfume, onDiscover }) {
     const { isFavorite, toggleFavorite } = useContext(FavoriteContext);
     const favorito = isFavorite(perfume);
+    const detalleTo = `/perfumes/${encodeURIComponent(String(perfume.id))}`;
     const raw = perfume.raw ?? {};
     const notas = [...new Set([
         ...extraerNombresNotas(raw.notes),
@@ -26,16 +27,23 @@ export default function PerfumCard({ perfume, onDiscover }) {
     return (
         <article className="perfume-card">
             <div className="perfume-card__imagen">
-                {perfume.image ? (
-                    <img
-                        src={perfume.image}
-                        alt={perfume.name}
-                        className="perfume-card__foto"
-                        loading="lazy"
-                    />
-                ) : (
-                    <span className="perfume-card__sin-imagen">Imagen no disponible</span>
-                )}
+                <Link
+                    className="perfume-card__imagen-enlace"
+                    to={detalleTo}
+                    state={{ perfume }}
+                    aria-label={`Ver detalle de ${perfume.name}`}
+                >
+                    {perfume.image ? (
+                        <img
+                            src={perfume.image}
+                            alt=""
+                            className="perfume-card__foto"
+                            loading="lazy"
+                        />
+                    ) : (
+                        <span className="perfume-card__sin-imagen">Imagen no disponible</span>
+                    )}
+                </Link>
                 <button
                     type="button"
                     className="perfume-card__favorito"
@@ -66,7 +74,7 @@ export default function PerfumCard({ perfume, onDiscover }) {
                 ) : (
                     <Link
                         className="perfume-card__detalle"
-                        to={`/perfumes/${encodeURIComponent(String(perfume.id))}`}
+                        to={detalleTo}
                         state={{ perfume }}
                     >
                         Descubrir perfume

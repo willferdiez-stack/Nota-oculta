@@ -181,19 +181,6 @@
     border-color: var(--color-borde);
 }
 
-.explorar .perfume-card__detalle {
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    color: var(--color-texto-secundario);
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.explorar .perfume-card__detalle:disabled {
-    color: var(--color-texto-secundario);
-}
-
 .explorar .perfume-card__favorito img {
     width: 32px;
     height: 32px;
