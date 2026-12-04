@@ -1,0 +1,178 @@
+/* Contenedor principal */
+
+.perfume-detail {
+    width: 100%;
+    max-width: 2000px;
+    min-height: 100vh;
+    margin: 120px auto 0;
+    padding: 40px clamp(24px, 5vw, 80px);
+
+    background-color: var(--color-oscuro);
+    color: var(--color-fondo);
+}
+
+
+/* Enlace para volver al catálogo */
+
+.perfume-detail .back-link {
+    display: inline-block;
+    margin-bottom: 40px;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.perfume-detail .back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Información principal del perfume */
+
+.perfume-info {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+
+/* Contenedor de la imagen */
+
+.perfume-image {
+    flex: 1;
+    min-width: 0;
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #211318;
+    border: 1px solid #49333c;
+    padding: 30px;
+}
+
+.perfume-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* Información y descripción */
+
+.perfume-description {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.perfume-description h1 {
+    color: var(--color-marca);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.perfume-description h1 {
+    color: #d4af37;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Marca */
+.perfume-description p:nth-of-type(1) {
+    color: #bfb0a4;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* Familia olfativa */
+.perfume-description p:nth-of-type(2) {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+/* Descripción */
+.perfume-description p:nth-of-type(3) {
+    color: var(--color-fondo);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* Pirámide olfativa */
+
+.perfume-notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+}
+
+
+/* Tarjetas de notas olfativas */
+
+.perfume-notes>div {
+    padding: 30px;
+    background-color: #211318;
+    border: 1px solid #49333c;
+    border-radius: var(--radio-tarjeta);
+    text-align: center;
+}
+
+.perfume-notes h2 {
+    color: #d4af37;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.perfume-notes ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.perfume-notes li {
+    padding: 8px 16px;
+    background-color: #302027;
+    color: var(--color-fondo);
+    border: 1px solid #59414a;
+    border-radius: var(--radio-boton);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 700px) {
+    .perfume-detail {
+        margin-top: 0;
+    }
+
+    .perfume-info {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+
+    .perfume-image {
+        min-height: 250px;
+    }
+
+    .perfume-notes {
+        grid-template-columns: 1fr;
+    }
+}
