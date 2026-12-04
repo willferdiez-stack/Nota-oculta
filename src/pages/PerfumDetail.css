@@ -105,6 +105,45 @@
     line-height: 1.8;
 }
 
+/*Botón de favoritos*/
+.perfume-detail__favorito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 10px 24px;
+
+    background-color: #211318;
+    color: #d4af37;
+    border: 1px solid var(--color-superficie);
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+
+    width: 40%;
+    max-width: 100%;
+    min-height: 54px;
+}
+
+.perfume-detail__favorito img {
+    width: 32px;
+    height: 32px;
+}
+
+.perfume-detail__favorito:hover {
+    background-color: #302027;
+}
+
+.perfume-detail__favorito[aria-pressed="true"] {
+    background-color: #302027;
+}
 
 /* Pirámide olfativa */
 
