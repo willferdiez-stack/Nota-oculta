@@ -1,5 +1,6 @@
 import './Destacados.css';
 import PerfumCard from './PerfumCard.jsx';
+import { Link } from 'react-router';
 
 function Destacados({ perfumes = [], loading, error, onDiscoverPerfume }) {
     return (
@@ -12,9 +13,9 @@ function Destacados({ perfumes = [], loading, error, onDiscoverPerfume }) {
                     </p>
                 </div>
 
-                <button type="button" className="boton boton--secundario">
+                <Link to="/explorar" className="boton boton--secundario">
                     Ver catálogo
-                </button>
+                </Link>
             </div>
 
             {loading && <p role="status">Cargando perfumes...</p>}
