@@ -125,18 +125,12 @@ Durante el desarrollo se comprobó la visualización de los destacados en escrit
 
 La compilación del proyecto y la comprobación de ESLint sobre `src` se completaron correctamente. En la última comprobación, `npm run lint` para todo el proyecto mostraba dos errores en `vite.config.js`, pendientes de revisión.
 
-## 9. Trabajo pendiente
 
-- Desarrollar e integrar la página de búsqueda y el catálogo.
-- Integrar la vista de colección con los favoritos ya guardados.
-- Conectar el botón «Descubrir perfume» con la futura ficha de detalle.
-- Revisar la configuración de credenciales de la API antes de publicar.
-
-## 10. Conclusión
+## 9. Conclusión
 
 En el estado actual, Nota Oculta cuenta con una página de inicio adaptable, consulta datos de una API y permite guardar favoritos. El proyecto aplica componentes funcionales, hooks, contexto y almacenamiento local, y deja preparada la base para integrar las páginas que el equipo continúa desarrollando.
 
-## 11. Recursos y referencias
+## 10. Recursos y referencias
 
 ### Documentación y herramientas
 
@@ -154,7 +148,7 @@ En el estado actual, Nota Oculta cuenta con una página de inicio adaptable, con
 - **Imágenes de perfumes**: proceden de los datos proporcionados por Fragrance API. Su disponibilidad y condiciones de uso deben revisarse antes de publicar o redistribuirlas.
 - **Imagen de portada, otras imágenes, logotipos e iconos**: se encuentran en `src/assets`. El equipo debe completar su procedencia y autoría y verificar los permisos de uso; los corazones se han exportado desde el Figma del proyecto.
 
-## 12. Licencia del proyecto
+## 11. Licencia del proyecto
 
 El equipo ha decidido **reservar los derechos sobre sus aportaciones al proyecto**. No se autoriza a personas ajenas al equipo a usar, modificar ni distribuir el código propio de Nota Oculta, ni a utilizarlo con fines comerciales, salvo que obtengan permiso expreso de los titulares de los derechos.
 
