@@ -48,9 +48,6 @@ function PerfumFilter({
             </div>
 
             <div className="perfum-filter__acciones">
-                <button type="button" onClick={() => onQueryChange('cedro')}>
-                    Buscar cedro
-                </button>
                 <button type="button" onClick={onClear}>
                     Limpiar búsqueda
                 </button>
